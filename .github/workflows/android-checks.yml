@@ -29,8 +29,13 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Install exact Android platform
         run: |
-          sdkmanager --install 'platforms;android-37.0' 'build-tools;36.0.0'
-          test -f "$ANDROID_HOME/platforms/android-37.0/android.jar"
+          sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          test -n "$sdk_root"
+          manager="$(command -v sdkmanager || true)"
+          [[ -n "$manager" ]] || manager="$sdk_root/cmdline-tools/latest/bin/sdkmanager"
+          test -x "$manager"
+          "$manager" --sdk_root="$sdk_root" "platforms;android-37.0" "build-tools;36.0.0"
+          test -f "$sdk_root/platforms/android-37.0/android.jar"
       - name: Static declared theme contrast
         run: python3 tools/check_theme_contrast.py
       - name: Assemble both flavors and run JVM tests
