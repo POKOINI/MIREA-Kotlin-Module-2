@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Стартовое окно до первой композиции следует системной теме. -->
+    <style name="Theme.Module2.Startup" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#FBF8FF</item>
+        <item name="android:colorAccent">#5C18BF</item>
+    </style>
+</resources>

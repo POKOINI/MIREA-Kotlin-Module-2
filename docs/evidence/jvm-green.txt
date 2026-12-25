@@ -1,0 +1,11 @@
+Final compilation exit=0, no compiler warnings; JUnit exit=0.
+JUnit version 4.13.2
+.............
+Time: 0.028
+
+OK (13 tests)
+
+
+d3886ff05dee44c39e5a53f90be725249321ee30081048be76723540d62a6aee  app/src/main/kotlin/ru/mirea/kotlin/module2/Models.kt
+2a5389b11cd5410129dfff3f54d011ef45bc4ec946f47c44f5455f63b84bbea5  app/src/test/kotlin/ru/mirea/kotlin/module2/ModelTest.kt
+c34df614e3a22bbe02c562a21106644a878a74fec539050236850c542c593b9b  app/src/test/kotlin/ru/mirea/kotlin/module2/PracticeStateTest.kt

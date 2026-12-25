@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Module2.Startup" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#14111A</item>
+        <item name="android:colorAccent">#D4BBFF</item>
+    </style>
+</resources>

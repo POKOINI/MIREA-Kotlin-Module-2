@@ -1,0 +1,23 @@
+Light onPrimary/primary: 8.98:1 (minimum 4.5) PASS
+Light onPrimaryContainer/primaryContainer: 13.29:1 (minimum 4.5) PASS
+Light onSecondary/secondary: 6.41:1 (minimum 4.5) PASS
+Light onSecondaryContainer/secondaryContainer: 13.46:1 (minimum 4.5) PASS
+Light onBackground/background: 16.41:1 (minimum 4.5) PASS
+Light onSurface/surface: 16.84:1 (minimum 4.5) PASS
+Light onSurfaceVariant/surfaceVariant: 7.33:1 (minimum 4.5) PASS
+Light onSurfaceVariant/surface: 9.19:1 (minimum 4.5) PASS
+Light onSurfaceVariant/background: 8.96:1 (minimum 4.5) PASS
+Light outline/surface: 4.36:1 (minimum 3.0) PASS
+Light outline/background: 4.24:1 (minimum 3.0) PASS
+Dark  onPrimary/primary: 8.88:1 (minimum 4.5) PASS
+Dark  onPrimaryContainer/primaryContainer: 9.68:1 (minimum 4.5) PASS
+Dark  onSecondary/secondary: 7.86:1 (minimum 4.5) PASS
+Dark  onSecondaryContainer/secondaryContainer: 8.01:1 (minimum 4.5) PASS
+Dark  onBackground/background: 14.89:1 (minimum 4.5) PASS
+Dark  onSurface/surface: 13.96:1 (minimum 4.5) PASS
+Dark  onSurfaceVariant/surfaceVariant: 7.37:1 (minimum 4.5) PASS
+Dark  onSurfaceVariant/surface: 10.72:1 (minimum 4.5) PASS
+Dark  onSurfaceVariant/background: 11.43:1 (minimum 4.5) PASS
+Dark  outline/surface: 5.83:1 (minimum 3.0) PASS
+Dark  outline/background: 6.21:1 (minimum 3.0) PASS
+Declared source pairs: 22/22; no Android render, TalkBack or full WCAG certification

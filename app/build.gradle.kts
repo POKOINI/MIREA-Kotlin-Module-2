@@ -4,7 +4,9 @@ plugins {
 }
 android {
     namespace = "ru.mirea.kotlin.module2"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 0 }
+    }
     defaultConfig {
         applicationId = "ru.mirea.kotlin.module2"
         minSdk = 23

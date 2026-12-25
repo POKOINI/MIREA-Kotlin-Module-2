@@ -8,6 +8,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -47,7 +48,9 @@ private fun HelloPreviewLandscape() = Module2Theme { Hello("Гость", Modifie
 @Composable
 private fun HelloPreviewRound() = Module2Theme {
     Box(Modifier.fillMaxSize().clip(CircleShape).background(Color.Yellow), contentAlignment = Alignment.Center) {
-        Hello("Гость")
+        CompositionLocalProvider(LocalContentColor provides Color.Black) {
+            Hello("Гость")
+        }
     }
 }
 
@@ -56,7 +59,8 @@ private fun HelloPreviewRound() = Module2Theme {
 internal fun TextVariations() {
     val sample = stringResource(R.string.compose_description)
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Text(sample, Modifier.fillMaxWidth(), color = Color(0xFF008000), fontSize = 16.sp,
+        // Светлый фон выделяет учебный образец и сохраняет контраст заданного зелёного цвета.
+        Text(sample, Modifier.fillMaxWidth().background(Color.White).padding(8.dp), color = Color(0xFF008000), fontSize = 16.sp,
             fontStyle = FontStyle.Italic, textAlign = TextAlign.Center)
         Text(sample, Modifier.fillMaxWidth(), maxLines = 1, overflow = TextOverflow.Ellipsis)
         Text(sample, Modifier.fillMaxWidth().background(Color(0xFF00C853)), color = Color.Black,
@@ -95,13 +99,13 @@ internal fun InitialsAvatar() {
 // №6.
 @Composable
 internal fun CircleTopEnd() {
-    Box(Modifier.size(width = 240.dp, height = 120.dp).background(Color.Black)) {
+    Box(Modifier.widthIn(max = 240.dp).fillMaxWidth().height(120.dp).background(Color.Black)) {
         Image(painterResource(R.drawable.circle), "Оранжевый круг", Modifier.size(48.dp).align(Alignment.TopEnd))
     }
 }
 @Composable
 internal fun CircleCentered() {
-    Box(Modifier.size(width = 240.dp, height = 120.dp).background(Color.Blue),
+    Box(Modifier.widthIn(max = 240.dp).fillMaxWidth().height(120.dp).background(Color.Blue),
         contentAlignment = Alignment.Center) {
         Image(painterResource(R.drawable.circle), "Фиолетовый круг", Modifier.fillMaxSize(),
             contentScale = ContentScale.FillBounds, colorFilter = ColorFilter.tint(Color(0xFFA020F0)))
@@ -115,25 +119,26 @@ private val examples = listOf(
     Contact("Людмила", "Прокофьевна", "Калугина", "+7 000 000 00 03", "Учебный город, Демонстрационная ул., д. 3"),
 )
 @Composable
-private fun ContactColumn(c: Contact, modifier: Modifier = Modifier, centered: Boolean = false) {
+private fun ContactColumn(c: Contact, modifier: Modifier = Modifier, centered: Boolean = false,
+                          textColor: Color = Color.Unspecified) {
     Column(modifier, horizontalAlignment = if (centered) Alignment.CenterHorizontally else Alignment.Start) {
         for (line in listOf("Имя: ${c.name}", "Отчество: ${c.patronymic}", "Фамилия: ${c.surname}",
             "Мобильный телефон: ${c.phone}", "Адрес: ${c.address}")) {
-            Text(line, textAlign = if (centered) TextAlign.Center else TextAlign.Start)
+            Text(line, color = textColor, textAlign = if (centered) TextAlign.Center else TextAlign.Start)
         }
     }
 }
 @Composable
 private fun ContactList() {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        examples.forEach { ContactColumn(it, Modifier.fillMaxWidth().background(Color.LightGray).padding(8.dp), true) }
+        examples.forEach { ContactColumn(it, Modifier.fillMaxWidth().background(Color.LightGray).padding(8.dp), true, Color.Black) }
     }
 }
 @Composable
 private fun ContactRow() {
     Row(Modifier.fillMaxWidth().background(Color.LightGray).padding(8.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        ContactColumn(examples.first(), Modifier.weight(1f), true)
+        ContactColumn(examples.first(), Modifier.weight(1f), true, Color.Black)
         Image(painterResource(R.drawable.favorite), "Избранный контакт", Modifier.size(28.dp))
     }
 }

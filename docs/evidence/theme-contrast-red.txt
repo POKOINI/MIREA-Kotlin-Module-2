@@ -1,0 +1,3 @@
+Controlled temporary copy: Light onPrimary set to same hex as primary. Actual exit=1.
+Light onPrimary/primary: 1.00:1 (minimum 4.5) FAIL
+Declared source pairs: 21/22; no Android render, TalkBack or full WCAG certification

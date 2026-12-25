@@ -1,0 +1,10 @@
+Exact standalone Kotlin JVM compiler 2.2.10, JDK21, target17; Gradle/Android not executed.
+RED compilation exit=1: new model APIs absent in baseline; selected compiler errors:
+app/src/test/kotlin/ru/mirea/kotlin/module2/PracticeStateTest.kt:8:39: error: unresolved reference 'PracticeTask'.
+app/src/test/kotlin/ru/mirea/kotlin/module2/PracticeStateTest.kt:8:66: error: unresolved reference 'it'.
+app/src/test/kotlin/ru/mirea/kotlin/module2/PracticeStateTest.kt:9:40: error: unresolved reference 'PracticeTask'.
+app/src/test/kotlin/ru/mirea/kotlin/module2/PracticeStateTest.kt:9:71: error: unresolved reference 'it'.
+app/src/test/kotlin/ru/mirea/kotlin/module2/PracticeStateTest.kt:10:54: error: unresolved reference 'PracticeTask'.
+app/src/test/kotlin/ru/mirea/kotlin/module2/PracticeStateTest.kt:11:55: error: unresolved reference 'PracticeTask'.
+app/src/test/kotlin/ru/mirea/kotlin/module2/PracticeStateTest.kt:12:20: error: unresolved reference 'PracticeTask'.
+app/src/test/kotlin/ru/mirea/kotlin/module2/PracticeStateTest.kt:13:20: error: unresolved reference 'PracticeTask'.

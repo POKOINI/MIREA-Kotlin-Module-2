@@ -1,0 +1,58 @@
+name: Android module 2 checks
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - quality-upgrade-20261226
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: m2-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-jvm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/wrapper-validation@v4
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install exact Android platform
+        run: |
+          sdkmanager --install 'platforms;android-37.0' 'build-tools;36.0.0'
+          test -f "$ANDROID_HOME/platforms/android-37.0/android.jar"
+      - name: Static declared theme contrast
+        run: python3 tools/check_theme_contrast.py
+      - name: Assemble both flavors and run JVM tests
+        run: |
+          ./gradlew --no-daemon :app:assembleNamedDebug :app:assembleMissingDebug :app:testNamedDebugUnitTest :app:testMissingDebugUnitTest :app:lintNamedDebug :app:lintMissingDebug
+      - name: Compile instrumentation APKs (does not run device tests)
+        run: |
+          ./gradlew --no-daemon :app:assembleNamedDebugAndroidTest :app:assembleMissingDebugAndroidTest
+      - name: Save built APKs
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: module2-debug-apks
+          path: app/build/outputs/apk/**/*.apk
+          if-no-files-found: error
+      - name: Save actual JVM and lint reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: module2-jvm-reports
+          path: |
+            app/build/test-results/test*DebugUnitTest/
+            app/build/reports/tests/test*DebugUnitTest/
+            app/build/reports/lint-results-*Debug.*
+          if-no-files-found: warn

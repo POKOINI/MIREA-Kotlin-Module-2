@@ -75,8 +75,8 @@ class M2Evidence {
         save("06-circles")
 
         open("№7 · Контакты")
-        app.onNodeWithText("Имя: Василий").assertIsDisplayed()
-        app.onNodeWithContentDescription("Избранный контакт").assertIsDisplayed()
+        app.onNodeWithText("Имя: Василий").performScrollTo().assertIsDisplayed()
+        app.onNodeWithContentDescription("Избранный контакт").performScrollTo().assertIsDisplayed()
         save("07-contacts")
 
         open("№8–9 · Трекер воды и UI-тесты")
@@ -92,21 +92,25 @@ class M2Evidence {
         save("08-water-streak")
 
         open("№10 · Корзина")
-        app.onNodeWithText("Товаров на сумму: 306 рублей").assertIsDisplayed()
+        app.onNodeWithText("Товаров на сумму: 306 рублей").performScrollTo().assertIsDisplayed()
         save("10-cart-initial")
-        app.onNodeWithText("Добавить товар").performClick()
-        app.onNodeWithText("Товар #4", substring = true).assertIsDisplayed()
+        app.onNodeWithText("Добавить товар").performScrollTo().performClick()
+        app.onNodeWithText("Товар #4", substring = true).performScrollTo().assertIsDisplayed()
         save("10-cart-added")
-        app.onNodeWithText("Удалить товар").performClick()
+        app.onNodeWithText("Удалить товар").performScrollTo().performClick()
         app.onNodeWithText("Товар #4", substring = true).assertDoesNotExist()
-        app.onNodeWithText("Товаров на сумму: 306 рублей").assertIsDisplayed()
-        repeat(3) { app.onNodeWithText("Удалить товар").performClick() }
-        app.onNodeWithText("Корзина пуста").assertIsDisplayed()
+        app.onNodeWithText("Товаров на сумму: 306 рублей").performScrollTo().assertIsDisplayed()
+        repeat(3) { app.onNodeWithText("Удалить товар").performScrollTo().performClick() }
+        app.onNodeWithText("Корзина пуста").performScrollTo().assertIsDisplayed()
         app.onNodeWithText("Удалить товар").assertDoesNotExist()
         save("10-cart-empty")
         
         open("№8–9 · Трекер воды и UI-тесты")
         open("№10 · Корзина")
+        // Навигация больше не сбрасывает данные. Проверяем пустую корзину,
+        // затем начинаем явно новый демонстрационный сеанс.
+        app.onNodeWithText("Корзина пуста").performScrollTo().assertIsDisplayed()
+        app.onNodeWithText("Сбросить корзину").performScrollTo().performClick()
         fun total(): Int = app.onNodeWithText("Товаров на сумму:", substring = true)
             .fetchSemanticsNode().config[SemanticsProperties.Text].joinToString()
             .substringAfter("Товаров на сумму: ").substringBefore(" рублей").toInt()
@@ -115,7 +119,7 @@ class M2Evidence {
         while (total() <= 500 && attempts++ < 25) {
             app.onNodeWithText("Добавить товар").performScrollTo().performClick()
         }
-        check(total() > 500) { "Random cart did not cross free-delivery threshold" }
+        check(total() > 500) { "Deterministic cart did not cross free-delivery threshold" }
         save("10-cart-toast", 350)
     }
 }
